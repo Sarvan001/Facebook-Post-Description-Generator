@@ -7,349 +7,112 @@
   <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
     :root {
-      --fb-blue: #1877f2;
-      --fb-blue-dark: #0d5bba;
-      --gold: #ffd700;
-      --bg1: #0a1628;
-      --bg2: #112040;
-      --card: rgba(255,255,255,0.05);
-      --border: rgba(255,255,255,0.1);
-      --text: #ddeeff;
-      --muted: #8ab4d4;
-      --green: #4ade80;
+      --fb-blue: #1877f2; --fb-blue-dark: #0d5bba; --gold: #ffd700;
+      --bg1: #0a1628; --bg2: #112040; --card: rgba(255,255,255,0.05);
+      --border: rgba(255,255,255,0.1); --text: #ddeeff; --muted: #8ab4d4; --green: #4ade80;
     }
-
-    body {
-      min-height: 100vh;
-      background: linear-gradient(135deg, var(--bg1) 0%, var(--bg2) 60%, #0d1f3c 100%);
-      font-family: 'Inter', sans-serif;
-      color: var(--text);
-      overflow-x: hidden;
-    }
-
-    /* Orb decorations */
-    body::before, body::after {
-      content: '';
-      position: fixed;
-      border-radius: 50%;
-      pointer-events: none;
-      z-index: 0;
-    }
-    body::before {
-      width: 500px; height: 500px;
-      top: -150px; right: -150px;
-      background: radial-gradient(circle, rgba(24,119,242,0.12) 0%, transparent 70%);
-    }
-    body::after {
-      width: 400px; height: 400px;
-      bottom: -100px; left: -100px;
-      background: radial-gradient(circle, rgba(255,215,0,0.07) 0%, transparent 70%);
-    }
-
-    .wrapper {
-      max-width: 800px;
-      margin: 0 auto;
-      padding: 40px 16px 60px;
-      position: relative;
-      z-index: 1;
-    }
-
-    /* ── HEADER ── */
-    .header { text-align: center; margin-bottom: 40px; }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(24,119,242,0.15);
-      border: 1px solid rgba(24,119,242,0.3);
-      border-radius: 50px;
-      padding: 6px 18px;
-      margin-bottom: 18px;
-      font-size: 12px;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: #7ab3f7;
-    }
-
-    h1 {
-      font-family: 'Sora', sans-serif;
-      font-size: clamp(28px, 5vw, 44px);
-      font-weight: 800;
-      color: #fff;
-      line-height: 1.2;
-      margin-bottom: 10px;
-    }
-    h1 span { color: var(--gold); }
-
-    .subtitle {
-      color: var(--muted);
-      font-size: 15px;
-    }
-
-    /* ── CARD ── */
-    .card {
-      background: var(--card);
-      backdrop-filter: blur(20px);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 28px;
-      margin-bottom: 24px;
-    }
-
-    .field { margin-bottom: 22px; }
-
-    label.field-label {
-      display: block;
-      color: #c8ddf5;
-      font-size: 12px;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      margin-bottom: 10px;
-      font-weight: 600;
-    }
-
-    textarea, select {
-      width: 100%;
-      background: rgba(255,255,255,0.06);
-      border: 1.5px solid rgba(255,255,255,0.15);
-      border-radius: 12px;
-      padding: 12px 16px;
-      color: #fff;
-      font-size: 15px;
-      font-family: 'Inter', sans-serif;
-      outline: none;
-      transition: border-color 0.2s;
-      resize: vertical;
-    }
-    textarea:focus, select:focus {
-      border-color: var(--fb-blue);
-    }
-    textarea::placeholder { color: rgba(255,255,255,0.3); }
-    select option { background: #1a2d5a; color: #fff; }
-
-    /* Pill toggle groups */
-    .pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .pill {
-      padding: 7px 15px;
-      border-radius: 50px;
-      border: 1.5px solid rgba(255,255,255,0.15);
-      background: rgba(255,255,255,0.04);
-      color: #a0b8cc;
-      font-size: 13px;
-      cursor: pointer;
-      transition: all 0.2s;
-      font-family: 'Inter', sans-serif;
-    }
-    .pill:hover { border-color: rgba(255,255,255,0.3); color: #cde; }
-    .pill.active-blue { border-color: var(--fb-blue); background: rgba(24,119,242,0.2); color: #7ab3f7; font-weight: 600; }
-    .pill.active-gold { border-color: var(--gold); background: rgba(255,215,0,0.12); color: var(--gold); font-weight: 600; }
-    .pill.active-green { border-color: var(--green); background: rgba(74,222,128,0.12); color: var(--green); font-weight: 600; }
-
-    /* Two column row */
-    .row2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 20px;
-    }
-    @media(max-width: 540px) { .row2 { grid-template-columns: 1fr; } }
-
-    .stack-pills { display: flex; flex-direction: column; gap: 8px; }
-    .stack-pills .pill { border-radius: 10px; text-align: left; padding: 9px 14px; }
-
-    /* Checkbox row */
-    .check-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-top: 14px;
-      cursor: pointer;
-    }
-    .check-row input[type=checkbox] {
-      width: 16px; height: 16px;
-      accent-color: var(--fb-blue);
-      cursor: pointer;
-    }
-    .check-row span { color: #a0b8cc; font-size: 13px; }
-
-    /* Error */
-    .error-msg {
-      color: #ff8a80;
-      font-size: 13px;
-      margin-bottom: 14px;
-      display: none;
-    }
-    .error-msg.show { display: block; }
-
-    /* Generate button */
-    .btn-generate {
-      width: 100%;
-      padding: 16px;
-      border-radius: 14px;
-      border: none;
-      background: linear-gradient(135deg, var(--fb-blue), var(--fb-blue-dark));
-      color: #fff;
-      font-size: 16px;
-      font-weight: 700;
-      font-family: 'Sora', sans-serif;
-      cursor: pointer;
-      letter-spacing: 0.5px;
-      transition: all 0.3s;
-      box-shadow: 0 4px 24px rgba(24,119,242,0.4);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-    }
-    .btn-generate:hover:not(:disabled) {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 32px rgba(24,119,242,0.5);
-    }
-    .btn-generate:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
-      transform: none;
-      box-shadow: none;
-    }
-
-    /* Spinner */
-    .spinner {
-      width: 18px; height: 18px;
-      border: 2.5px solid rgba(255,255,255,0.3);
-      border-top-color: #fff;
-      border-radius: 50%;
-      animation: spin 0.8s linear infinite;
-      display: none;
-    }
-    .spinner.show { display: inline-block; }
-
-    /* ── RESULTS ── */
-    #results { display: none; }
-    #results.show { display: block; }
-
-    .results-hint {
-      text-align: center;
-      color: var(--muted);
-      font-size: 13px;
-      margin-bottom: 18px;
-    }
-
-    .result-card {
-      background: rgba(255,255,255,0.04);
-      border: 1px solid rgba(255,255,255,0.1);
-      border-radius: 16px;
-      padding: 20px;
-      margin-bottom: 16px;
-      border-left: 4px solid var(--fb-blue);
-      animation: fadeUp 0.4s ease both;
-    }
-    .result-card:nth-child(2) { animation-delay: 0.1s; border-left-color: #9c27b0; }
-    .result-card:nth-child(3) { animation-delay: 0.2s; border-left-color: #e53935; }
-
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(16px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-
-    .result-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-    }
-
-    .tone-badge {
-      font-size: 12px;
-      font-weight: 700;
-      padding: 4px 14px;
-      border-radius: 50px;
-      letter-spacing: 0.5px;
-    }
-    .tone-1 { background: rgba(24,119,242,0.2); color: #7ab3f7; border: 1px solid rgba(24,119,242,0.35); }
-    .tone-2 { background: rgba(156,39,176,0.2); color: #ce93d8; border: 1px solid rgba(156,39,176,0.35); }
-    .tone-3 { background: rgba(229,57,53,0.2); color: #ff8a80; border: 1px solid rgba(229,57,53,0.35); }
-
-    .btn-copy {
-      background: rgba(255,255,255,0.07);
-      border: 1px solid rgba(255,255,255,0.15);
-      color: #a0b8cc;
-      border-radius: 8px;
-      padding: 6px 14px;
-      cursor: pointer;
-      font-size: 12px;
-      font-family: 'Inter', sans-serif;
-      font-weight: 600;
-      transition: all 0.2s;
-    }
-    .btn-copy:hover { border-color: rgba(255,255,255,0.3); }
-    .btn-copy.copied { background: rgba(74,222,128,0.15); border-color: var(--green); color: var(--green); }
-
-    .result-text {
-      color: #ddeeff;
-      font-size: 15px;
-      line-height: 1.75;
-      white-space: pre-wrap;
-      word-break: break-word;
-    }
-
-    .btn-reset {
-      width: 100%;
-      padding: 13px;
-      border-radius: 12px;
-      background: transparent;
-      border: 1.5px solid rgba(255,255,255,0.15);
-      color: var(--muted);
-      font-size: 14px;
-      font-family: 'Inter', sans-serif;
-      cursor: pointer;
-      margin-top: 4px;
-      transition: all 0.2s;
-    }
-    .btn-reset:hover { border-color: rgba(255,255,255,0.3); color: #cde; }
-
-    .footer {
-      text-align: center;
-      color: rgba(255,255,255,0.2);
-      font-size: 11px;
-      margin-top: 36px;
-    }
-
-    @keyframes spin { to { transform: rotate(360deg); } }
-
-    ::-webkit-scrollbar { width: 4px; }
-    ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 4px; }
+    body { min-height:100vh; background:linear-gradient(135deg,var(--bg1) 0%,var(--bg2) 60%,#0d1f3c 100%); font-family:'Inter',sans-serif; color:var(--text); overflow-x:hidden; }
+    body::before,body::after { content:''; position:fixed; border-radius:50%; pointer-events:none; z-index:0; }
+    body::before { width:500px;height:500px;top:-150px;right:-150px;background:radial-gradient(circle,rgba(24,119,242,0.12) 0%,transparent 70%); }
+    body::after { width:400px;height:400px;bottom:-100px;left:-100px;background:radial-gradient(circle,rgba(255,215,0,0.07) 0%,transparent 70%); }
+    .wrapper { max-width:800px;margin:0 auto;padding:40px 16px 60px;position:relative;z-index:1; }
+    .header { text-align:center;margin-bottom:40px; }
+    .badge { display:inline-flex;align-items:center;gap:8px;background:rgba(24,119,242,0.15);border:1px solid rgba(24,119,242,0.3);border-radius:50px;padding:6px 18px;margin-bottom:18px;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#7ab3f7; }
+    h1 { font-family:'Sora',sans-serif;font-size:clamp(28px,5vw,44px);font-weight:800;color:#fff;line-height:1.2;margin-bottom:10px; }
+    h1 span { color:var(--gold); }
+    .subtitle { color:var(--muted);font-size:15px; }
+    .apikey-card { background:rgba(255,180,0,0.07);border:1.5px solid rgba(255,215,0,0.25);border-radius:16px;padding:20px 24px;margin-bottom:20px; }
+    .api-title { color:var(--gold);font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;display:flex;align-items:center;gap:8px; }
+    .api-note { color:#b0c8e0;font-size:12px;margin-bottom:12px;line-height:1.7; }
+    .api-note a { color:#7ab3f7;text-decoration:none; }
+    .api-note a:hover { text-decoration:underline; }
+    .api-input-row { display:flex;gap:10px;align-items:center; }
+    .api-input-row input { flex:1;background:rgba(255,255,255,0.06);border:1.5px solid rgba(255,215,0,0.3);border-radius:10px;padding:10px 14px;color:#fff;font-size:14px;font-family:'Inter',sans-serif;outline:none;transition:border-color 0.2s; }
+    .api-input-row input:focus { border-color:var(--gold); }
+    .api-input-row input::placeholder { color:rgba(255,255,255,0.3);font-size:12px; }
+    .btn-save-key { padding:10px 18px;border-radius:10px;border:none;background:var(--gold);color:#000;font-size:13px;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;transition:opacity 0.2s;white-space:nowrap; }
+    .btn-save-key:hover { opacity:0.85; }
+    .key-status { font-size:12px;margin-top:8px;display:none; }
+    .key-status.ok { color:var(--green);display:block; }
+    .key-status.err { color:#ff8a80;display:block; }
+    .card { background:var(--card);backdrop-filter:blur(20px);border:1px solid var(--border);border-radius:20px;padding:28px;margin-bottom:24px; }
+    .field { margin-bottom:22px; }
+    label.field-label { display:block;color:#c8ddf5;font-size:12px;letter-spacing:1px;text-transform:uppercase;margin-bottom:10px;font-weight:600; }
+    textarea { width:100%;background:rgba(255,255,255,0.06);border:1.5px solid rgba(255,255,255,0.15);border-radius:12px;padding:12px 16px;color:#fff;font-size:15px;font-family:'Inter',sans-serif;outline:none;transition:border-color 0.2s;resize:vertical; }
+    textarea:focus { border-color:var(--fb-blue); }
+    textarea::placeholder { color:rgba(255,255,255,0.3); }
+    .pills { display:flex;flex-wrap:wrap;gap:8px; }
+    .pill { padding:7px 15px;border-radius:50px;border:1.5px solid rgba(255,255,255,0.15);background:rgba(255,255,255,0.04);color:#a0b8cc;font-size:13px;cursor:pointer;transition:all 0.2s;font-family:'Inter',sans-serif; }
+    .pill:hover { border-color:rgba(255,255,255,0.3);color:#cde; }
+    .pill.active-blue { border-color:var(--fb-blue);background:rgba(24,119,242,0.2);color:#7ab3f7;font-weight:600; }
+    .pill.active-gold { border-color:var(--gold);background:rgba(255,215,0,0.12);color:var(--gold);font-weight:600; }
+    .pill.active-green { border-color:var(--green);background:rgba(74,222,128,0.12);color:var(--green);font-weight:600; }
+    .row2 { display:grid;grid-template-columns:1fr 1fr;gap:20px; }
+    @media(max-width:540px) { .row2 { grid-template-columns:1fr; } }
+    .stack-pills { display:flex;flex-direction:column;gap:8px; }
+    .stack-pills .pill { border-radius:10px;text-align:left;padding:9px 14px; }
+    .check-row { display:flex;align-items:center;gap:10px;margin-top:14px;cursor:pointer; }
+    .check-row input[type=checkbox] { width:16px;height:16px;accent-color:var(--fb-blue);cursor:pointer; }
+    .check-row span { color:#a0b8cc;font-size:13px; }
+    .error-msg { color:#ff8a80;font-size:13px;margin-bottom:14px;display:none; }
+    .error-msg.show { display:block; }
+    .btn-generate { width:100%;padding:16px;border-radius:14px;border:none;background:linear-gradient(135deg,var(--fb-blue),var(--fb-blue-dark));color:#fff;font-size:16px;font-weight:700;font-family:'Sora',sans-serif;cursor:pointer;letter-spacing:0.5px;transition:all 0.3s;box-shadow:0 4px 24px rgba(24,119,242,0.4);display:flex;align-items:center;justify-content:center;gap:10px; }
+    .btn-generate:hover:not(:disabled) { transform:translateY(-2px);box-shadow:0 8px 32px rgba(24,119,242,0.5); }
+    .btn-generate:disabled { opacity:0.6;cursor:not-allowed;transform:none;box-shadow:none; }
+    .spinner { width:18px;height:18px;border:2.5px solid rgba(255,255,255,0.3);border-top-color:#fff;border-radius:50%;animation:spin 0.8s linear infinite;display:none; }
+    .spinner.show { display:inline-block; }
+    #results { display:none; }
+    #results.show { display:block; }
+    .results-hint { text-align:center;color:var(--muted);font-size:13px;margin-bottom:18px; }
+    .result-card { background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);border-radius:16px;padding:20px;margin-bottom:16px;border-left:4px solid var(--fb-blue);animation:fadeUp 0.4s ease both; }
+    .result-card:nth-child(2) { animation-delay:0.1s;border-left-color:#9c27b0; }
+    .result-card:nth-child(3) { animation-delay:0.2s;border-left-color:#e53935; }
+    @keyframes fadeUp { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
+    .result-header { display:flex;justify-content:space-between;align-items:center;margin-bottom:14px; }
+    .tone-badge { font-size:12px;font-weight:700;padding:4px 14px;border-radius:50px;letter-spacing:0.5px; }
+    .tone-1 { background:rgba(24,119,242,0.2);color:#7ab3f7;border:1px solid rgba(24,119,242,0.35); }
+    .tone-2 { background:rgba(156,39,176,0.2);color:#ce93d8;border:1px solid rgba(156,39,176,0.35); }
+    .tone-3 { background:rgba(229,57,53,0.2);color:#ff8a80;border:1px solid rgba(229,57,53,0.35); }
+    .btn-copy { background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.15);color:#a0b8cc;border-radius:8px;padding:6px 14px;cursor:pointer;font-size:12px;font-family:'Inter',sans-serif;font-weight:600;transition:all 0.2s; }
+    .btn-copy:hover { border-color:rgba(255,255,255,0.3); }
+    .btn-copy.copied { background:rgba(74,222,128,0.15);border-color:var(--green);color:var(--green); }
+    .result-text { color:#ddeeff;font-size:15px;line-height:1.75;white-space:pre-wrap;word-break:break-word; }
+    .btn-reset { width:100%;padding:13px;border-radius:12px;background:transparent;border:1.5px solid rgba(255,255,255,0.15);color:var(--muted);font-size:14px;font-family:'Inter',sans-serif;cursor:pointer;margin-top:4px;transition:all 0.2s; }
+    .btn-reset:hover { border-color:rgba(255,255,255,0.3);color:#cde; }
+    .footer { text-align:center;color:rgba(255,255,255,0.2);font-size:11px;margin-top:36px; }
+    @keyframes spin { to{transform:rotate(360deg)} }
+    ::-webkit-scrollbar { width:4px; }
+    ::-webkit-scrollbar-thumb { background:rgba(255,255,255,0.15);border-radius:4px; }
   </style>
 </head>
 <body>
-
 <div class="wrapper">
-
-  <!-- HEADER -->
   <div class="header">
     <div class="badge"><span>📘</span> Facebook Tool</div>
     <h1>Post Description <span>Generator</span></h1>
     <p class="subtitle">Create 3 viral-ready Facebook descriptions instantly with AI</p>
   </div>
 
-  <!-- FORM CARD -->
-  <div class="card">
+  <div class="apikey-card">
+    <div class="api-title">🔑 Anthropic API Key Required</div>
+    <p class="api-note">
+      இந்த tool use பண்ண உங்கள் Anthropic API Key தேவை.<br>
+      👉 <a href="https://console.anthropic.com/settings/keys" target="_blank">console.anthropic.com</a> → Sign Up → API Keys → Create Key<br>
+      <strong style="color:#ffd700">✅ உங்கள் key உங்கள் browser-ல மட்டுமே save ஆகும். எங்கும் share ஆகாது.</strong>
+    </p>
+    <div class="api-input-row">
+      <input type="password" id="api-key-input" placeholder="sk-ant-api03-xxxxxxxxxxxxxxxxxxxxxxxx" />
+      <button class="btn-save-key" onclick="saveKey()">💾 Save Key</button>
+    </div>
+    <p class="key-status" id="key-status"></p>
+  </div>
 
-    <!-- Topic -->
+  <div class="card">
     <div class="field">
       <label class="field-label">📝 Post Topic</label>
-      <textarea id="topic" rows="3"
-        placeholder="e.g. Thalapathy Vijay new movie teaser, AR Rahman concert, Vettaiyan box office, NTK protest..."></textarea>
+      <textarea id="topic" rows="3" placeholder="e.g. Thalapathy Vijay new movie teaser, AR Rahman concert, Vettaiyan box office, NTK protest..."></textarea>
     </div>
-
-    <!-- Category -->
     <div class="field">
       <label class="field-label">🗂️ Category</label>
       <div class="pills" id="category-pills">
@@ -366,8 +129,6 @@
         <button class="pill" data-val="General">💡 General / Other</button>
       </div>
     </div>
-
-    <!-- Language + Emoji / Hashtag -->
     <div class="row2">
       <div class="field" style="margin-bottom:0">
         <label class="field-label">🌐 Language</label>
@@ -389,8 +150,6 @@
         </label>
       </div>
     </div>
-
-    <!-- Post Length -->
     <div class="field" style="margin-top:22px">
       <label class="field-label">📏 Post Length</label>
       <div class="pills" id="length-pills">
@@ -399,16 +158,13 @@
         <button class="pill" data-val="Long (6–8 sentences)">Long</button>
       </div>
     </div>
-
-    <p class="error-msg" id="error-msg">⚠️ Please enter a post topic first!</p>
-
+    <p class="error-msg" id="error-msg"></p>
     <button class="btn-generate" id="btn-generate" onclick="generate()">
       <span class="spinner" id="spinner"></span>
       <span id="btn-label">✨ Generate 3 Descriptions</span>
     </button>
   </div>
 
-  <!-- RESULTS -->
   <div id="results">
     <p class="results-hint">🎯 3 variations ready — tap Copy to use on Facebook</p>
     <div id="result-list"></div>
@@ -419,159 +175,123 @@
 </div>
 
 <script>
-  // ── State ──
-  let selectedCategory = "Tamil Cinema";
-  let selectedLang     = "English";
-  let selectedEmoji    = "yes";
-  let selectedLength   = "Short (2–3 sentences)";
+  let selectedCategory="Tamil Cinema",selectedLang="English",selectedEmoji="yes",selectedLength="Short (2–3 sentences)";
 
-  // ── Pill helpers ──
-  function initPills(groupId, activeClass, onSelect) {
-    const group = document.getElementById(groupId);
-    group.querySelectorAll('.pill').forEach(btn => {
-      btn.addEventListener('click', () => {
-        group.querySelectorAll('.pill').forEach(b => b.classList.remove(activeClass));
-        btn.classList.add(activeClass);
-        onSelect(btn.dataset.val);
+  window.addEventListener('load',()=>{
+    const saved=localStorage.getItem('fb_anthropic_key');
+    if(saved){document.getElementById('api-key-input').value=saved;showKeyStatus('✅ API Key loaded. Ready to generate!','ok');}
+  });
+
+  function saveKey(){
+    const val=document.getElementById('api-key-input').value.trim();
+    if(!val||!val.startsWith('sk-ant-')){showKeyStatus('❌ Invalid key. Must start with sk-ant-...','err');return;}
+    localStorage.setItem('fb_anthropic_key',val);
+    showKeyStatus('✅ API Key saved! Now enter a topic and generate.','ok');
+  }
+
+  function showKeyStatus(msg,type){
+    const el=document.getElementById('key-status');
+    el.textContent=msg;el.className='key-status '+type;
+  }
+
+  function initPills(groupId,activeClass,onSelect){
+    document.getElementById(groupId).querySelectorAll('.pill').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        document.getElementById(groupId).querySelectorAll('.pill').forEach(b=>b.classList.remove(activeClass));
+        btn.classList.add(activeClass);onSelect(btn.dataset.val);
       });
     });
   }
 
-  initPills('category-pills', 'active-blue', v => selectedCategory = v);
-  initPills('lang-pills',     'active-gold', v => selectedLang = v);
-  initPills('emoji-pills',    'active-green', v => selectedEmoji = v);
-  initPills('length-pills',   'active-blue', v => selectedLength = v);
+  initPills('category-pills','active-blue',v=>selectedCategory=v);
+  initPills('lang-pills','active-gold',v=>selectedLang=v);
+  initPills('emoji-pills','active-green',v=>selectedEmoji=v);
+  initPills('length-pills','active-blue',v=>selectedLength=v);
 
-  // ── Generate ──
-  async function generate() {
-    const topic = document.getElementById('topic').value.trim();
-    const errorEl = document.getElementById('error-msg');
+  async function generate(){
+    const topic=document.getElementById('topic').value.trim();
+    const apiKey=localStorage.getItem('fb_anthropic_key')||document.getElementById('api-key-input').value.trim();
+    const errEl=document.getElementById('error-msg');
 
-    if (!topic) {
-      errorEl.classList.add('show');
-      return;
+    if(!apiKey||!apiKey.startsWith('sk-ant-')){
+      errEl.textContent='⚠️ Please enter and save your Anthropic API Key first!';
+      errEl.classList.add('show');return;
     }
-    errorEl.classList.remove('show');
+    if(!topic){errEl.textContent='⚠️ Please enter a post topic!';errEl.classList.add('show');return;}
+    errEl.classList.remove('show');
 
-    const btn      = document.getElementById('btn-generate');
-    const spinner  = document.getElementById('spinner');
-    const btnLabel = document.getElementById('btn-label');
-    const results  = document.getElementById('results');
+    const btn=document.getElementById('btn-generate');
+    const spinner=document.getElementById('spinner');
+    const btnLabel=document.getElementById('btn-label');
+    btn.disabled=true;spinner.classList.add('show');btnLabel.textContent='Generating descriptions...';
+    document.getElementById('results').classList.remove('show');
 
-    btn.disabled = true;
-    spinner.classList.add('show');
-    btnLabel.textContent = 'Generating descriptions...';
-    results.classList.remove('show');
+    const useEmoji=selectedEmoji==='yes';
+    const useHashtag=document.getElementById('hashtag-toggle').checked;
 
-    const useEmoji   = selectedEmoji === 'yes';
-    const useHashtag = document.getElementById('hashtag-toggle').checked;
-
-    const prompt = `You are a professional Facebook content creator for Tamil and Indian social media audiences.
-
+    const prompt=`You are a professional Facebook content creator for Tamil and Indian social media audiences.
 Generate exactly 3 Facebook post descriptions for:
-
 Topic: ${topic}
 Category: ${selectedCategory}
 Language: ${selectedLang}
 Post Length: ${selectedLength}
-${useEmoji ? 'Use relevant emojis throughout each description.' : 'Do NOT use any emojis.'}
-${useHashtag ? 'End each description with 5–8 relevant hashtags.' : 'Do NOT include hashtags.'}
+${useEmoji?'Use relevant emojis throughout.':'Do NOT use any emojis.'}
+${useHashtag?'End each with 5–8 relevant hashtags.':'Do NOT include hashtags.'}
+Tones: [1] Engaging & Viral  [2] Emotional & Deep  [3] Hype & Energetic
+Return ONLY a valid JSON array, no markdown, no extra text:
+[{"tone":"Engaging & Viral","description":"..."},{"tone":"Emotional & Deep","description":"..."},{"tone":"Hype & Energetic","description":"..."}]`;
 
-Tone for each:
-1. Engaging & Viral — hook-based, curiosity-driven, shareable
-2. Emotional & Deep — heartfelt, storytelling, connects emotionally
-3. Hype & Energetic — loud, exciting, hype for the audience
-
-Return ONLY a valid JSON array with exactly 3 objects. No markdown, no extra text.
-Format: [{"tone":"Engaging & Viral","description":"..."},{"tone":"Emotional & Deep","description":"..."},{"tone":"Hype & Energetic","description":"..."}]`;
-
-    try {
-      const res = await fetch('https://api.anthropic.com/v1/messages', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          model: 'claude-sonnet-4-20250514',
-          max_tokens: 1000,
-          messages: [{ role: 'user', content: prompt }]
-        })
+    try{
+      const res=await fetch('https://api.anthropic.com/v1/messages',{
+        method:'POST',
+        headers:{'Content-Type':'application/json','x-api-key':apiKey,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
+        body:JSON.stringify({model:'claude-opus-4-6',max_tokens:1000,messages:[{role:'user',content:prompt}]})
       });
-
-      const data = await res.json();
-      const raw  = (data.content || []).map(i => i.text || '').join('').trim();
-      const clean = raw.replace(/```json|```/g, '').trim();
-      const parsed = JSON.parse(clean);
-
+      if(!res.ok){const d=await res.json().catch(()=>({}));throw new Error(d?.error?.message||'API error '+res.status);}
+      const data=await res.json();
+      const raw=(data.content||[]).map(i=>i.text||'').join('').trim();
+      const parsed=JSON.parse(raw.replace(/```json|```/g,'').trim());
       renderResults(parsed);
-    } catch (e) {
-      alert('Something went wrong. Please try again.');
+    }catch(e){
+      errEl.textContent='⚠️ '+(e.message||'Something went wrong. Check API Key.');
+      errEl.classList.add('show');
     }
 
-    btn.disabled = false;
-    spinner.classList.remove('show');
-    btnLabel.textContent = '✨ Generate 3 Descriptions';
+    btn.disabled=false;spinner.classList.remove('show');btnLabel.textContent='✨ Generate 3 Descriptions';
   }
 
-  // ── Render ──
-  function renderResults(items) {
-    const icons   = ['🔥', '💙', '⚡'];
-    const classes = ['tone-1', 'tone-2', 'tone-3'];
-    const list    = document.getElementById('result-list');
-    list.innerHTML = '';
-
-    items.forEach((item, i) => {
-      const card = document.createElement('div');
-      card.className = 'result-card';
-
-      card.innerHTML = `
-        <div class="result-header">
-          <span class="tone-badge ${classes[i]}">${icons[i]} ${item.tone}</span>
-          <button class="btn-copy" onclick="copyText(this, ${i})">📋 Copy</button>
-        </div>
-        <p class="result-text" id="desc-${i}">${escHtml(item.description)}</p>
-      `;
+  function renderResults(items){
+    const icons=['🔥','💙','⚡'],classes=['tone-1','tone-2','tone-3'];
+    const list=document.getElementById('result-list');
+    list.innerHTML='';
+    items.forEach((item,i)=>{
+      const card=document.createElement('div');
+      card.className='result-card';
+      card.innerHTML=`<div class="result-header"><span class="tone-badge ${classes[i]}">${icons[i]} ${item.tone}</span><button class="btn-copy" onclick="copyText(this,${i})">📋 Copy</button></div><p class="result-text" id="desc-${i}">${escHtml(item.description)}</p>`;
       list.appendChild(card);
     });
-
-    const results = document.getElementById('results');
+    const results=document.getElementById('results');
     results.classList.add('show');
-    results.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    results.scrollIntoView({behavior:'smooth',block:'start'});
   }
 
-  // ── Copy ──
-  function copyText(btn, idx) {
-    const text = document.getElementById('desc-' + idx).textContent;
-    navigator.clipboard.writeText(text).then(() => {
-      btn.textContent = '✅ Copied!';
-      btn.classList.add('copied');
-      setTimeout(() => {
-        btn.textContent = '📋 Copy';
-        btn.classList.remove('copied');
-      }, 2000);
+  function copyText(btn,idx){
+    navigator.clipboard.writeText(document.getElementById('desc-'+idx).textContent).then(()=>{
+      btn.textContent='✅ Copied!';btn.classList.add('copied');
+      setTimeout(()=>{btn.textContent='📋 Copy';btn.classList.remove('copied');},2000);
     });
   }
 
-  // ── Reset ──
-  function resetAll() {
-    document.getElementById('topic').value = '';
+  function resetAll(){
+    document.getElementById('topic').value='';
     document.getElementById('results').classList.remove('show');
-    document.getElementById('result-list').innerHTML = '';
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    document.getElementById('result-list').innerHTML='';
+    window.scrollTo({top:0,behavior:'smooth'});
   }
 
-  // ── Escape HTML ──
-  function escHtml(str) {
-    return str
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;');
-  }
+  function escHtml(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 
-  // Enter key on textarea triggers generate
-  document.getElementById('topic').addEventListener('keydown', e => {
-    if (e.key === 'Enter' && e.ctrlKey) generate();
-  });
+  document.getElementById('topic').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.ctrlKey)generate();});
 </script>
-
 </body>
 </html>
